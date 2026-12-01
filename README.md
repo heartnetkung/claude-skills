@@ -105,6 +105,7 @@ skills/
     design.md           phase 1 — contract, spec, boundary, the two reviewers
     merge.md            phase 2 — seven steps, ending in deleting the build docs
     removal.md          the pass run on every contract edit; whole file past ~180 lines
+    removal-why.md      the reasoning behind each question, for a borderline call
     reviewer-common.md  rules both review agents read first
     reviewer-simplification.md  reviewer 1's rubric
     reviewer-design.md  reviewer 2's rubric
