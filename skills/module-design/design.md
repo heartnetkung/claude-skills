@@ -3,8 +3,9 @@
 ## contract.md, first
 
 It is the spec's acceptance criteria: *a design that satisfies the spec but breaks the contract
-is not done.* Worked example: `example-contract.md`, next to this file — read it for calibration,
-not as a template; a different module earns a different subset of the kinds below.
+is not done.* When the module has no `contract.md` yet, read `example-contract.md`, next to this
+file, for calibration — not as a template; a different module earns a different subset of the
+kinds below. When it has one, that contract is the calibration; skip the example.
 
 **Gate: name the consumer before writing a clause** — the module, file, and function that will
 read it. No named consumer, no clause; anything else is speculative plumbing in prose. The answer

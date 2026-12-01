@@ -8,9 +8,10 @@ Read this file, then the role file named in your prompt.
 Before proposing anything:
 
 1. Root `README.md` — what the project is ultimately for.
-2. `CLAUDE.md` — the rules binding any change here.
-3. The dependency manifest — what is already paid for.
-4. The module's `contract.md`, `spec.md`, `boundary.md`.
+2. The dependency manifest — what is already paid for.
+3. The module's `contract.md`, `spec.md`, `boundary.md`.
+
+`CLAUDE.md` is already in your context; do not read it again.
 
 **Never read the lockfile.** It is generated, it is often tens of thousands of tokens, and it
 answers exactly one question — "is this package already here?" — which is a grep for the name.

@@ -11,7 +11,10 @@ check how.
 
 ## 1. Read the ticket and the diff
 
-Read the ticket the branch implements and `git diff main...HEAD`. Keep the ticket's done-when
+Read the ticket the branch implements, then `git diff --stat main...HEAD`. Read the full diff
+(`git diff main...HEAD -- <files>`) of the files the description makes claims about — routes,
+schema and migrations, changed screens — and of every file the ticket does not obviously cover:
+those are "Also changed", and only their diff says why. Keep the ticket's done-when
 lines beside you: every one is either met by the diff or listed under "Where it departs from
 the ticket". Take every claim in the description from the diff, not from memory of the session.
 
