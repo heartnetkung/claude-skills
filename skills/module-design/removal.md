@@ -10,8 +10,7 @@ pass most clauses will ever get. A contract is born under this skill and then ed
 changes that never load it; every one appends, none re-reads the whole, and nothing else asks
 whether a clause still earns its place.
 
-**Prose over ~180 lines — the whole file.** Count the clauses only; `Tests:` and `Sites:` lines do
-not count. At that size the page has grown past one sitting, and question 3 is why this pass has to
+**Prose over ~180 lines — the whole file.** Count the clauses only; `Sites:` lines do not count. At that size the page has grown past one sitting, and question 3 is why this pass has to
 cover all of it: a clause can only be caught repeating another by reading both.
 
 **The warning goes next to the dangerous site. Always.** That is the one principle under every

@@ -56,11 +56,21 @@ keep true.
   the rule that holds now; the moment it argues for the rule it acquires a history to keep current,
   and the figures that argument leans on go stale with nothing to catch them.
 
-**Each clause names its enforcing test, or admits it has none** (review-only is legitimate), and
-**names its sites** — the code that clause binds — on a `Sites:` line beside `Tests:`:
+**Each clause is named by its enforcing tests, or admits it has none**, and **names its sites** —
+the code that clause binds — on a `Sites:` line. The link to a test points from the test: a comment
+above it, or in the test file's header for the whole file, naming the contract by its path from the
+repo root and the clause by its heading:
 
 ```
-Tests: `test_an_unopenable_submission_is_a_mismatch`.
+# score/contract.md: "An unopenable submission is a mismatch"
+def test_an_unopenable_submission_is_a_mismatch(): ...
+```
+
+A clause no test reaches says `Review-only.` (legitimate), or `Tested by: <command>` when a harness
+outside the test files proves it. Pointing from the test lets the project's check fail on a renamed
+heading or a deleted test, which a list of test names in the contract cannot do.
+
+```
 Sites: `interface/grading.py:compare`, `score/grade.py`.
 ```
 
@@ -74,13 +84,13 @@ not a second import graph. **`Sites: none` is an answer**, and a meaningful
 one: it says the fact has no home in code, which is what a contract is for, and it marks the clause
 as one a later pass must not "move somewhere better".
 
-The two lines divide the clause's prose as well as locating it. **The contract states the caller's
+The `Sites:` line divides the clause's prose as well as locating it. **The contract states the caller's
 assumption; the docstring at the site states the mechanism.** A clause that restates what its
 site's docstring already says is the most expensive duplication there is — it reads as courtesy
 from both ends, and it drifts from both ends.
 
-**Cap ~180 lines of prose**, counting the clauses only — `Tests:` and `Sites:` lines do not count
-toward it, because the cap protects the argument a reader follows and not the citations they grep.
+**Cap ~180 lines of prose**, counting the clauses only — `Sites:` lines do not count toward it,
+because the cap protects the argument a reader follows and not the citations they grep.
 No measured number survives in a contract: not with a date beside it, not with
 a script named beside it. A figure your own run produced is a claim nothing keeps honest, and it
 decays in silence because nothing fails when it goes stale. The one exception is a constant you do

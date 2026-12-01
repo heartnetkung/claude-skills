@@ -1,8 +1,9 @@
 <!-- Worked example for the module-design skill: a snapshot of a real contract.md, kept
      frozen as a teaching artifact. Read it for calibration and voice, not as a template —
      it exercises five of the seven kinds because that is what this module earned.
-     Frozen except for the `Sites:` lines, added when the skill began requiring them:
-     the clauses are the module's, the sites are read back off the prose around them. -->
+     Frozen except for the `Sites:` lines, added when the skill began requiring them (the clauses
+     are the module's, the sites are read back off the prose around them), and the `Tests:` lines,
+     removed when the tests began naming their clauses instead. -->
 
 # mcpip.query_gen — contract
 
@@ -23,8 +24,6 @@ benchmark and quietly *raise* the score a generation failure should have cost.
 It is also what fixes the denominator: `invalid=N/total` only means anything when `total` is the
 row count.
 
-Tests: `test_generate_writes_a_null_query_and_warns_when_the_reply_never_parses`,
-`test_generate_writes_a_null_query_and_warns_when_the_call_fails`.
 Sites: `QueryGen.generate`, in every arm — the stand-in is what keeps the map total.
 `Experiment.evaluate` (`interface/pipeline.py`) and `run_query_gen.write_inspection` are the two
 that would suffer.
@@ -39,8 +38,6 @@ A consumer that needs validity must call `validate_query` itself — `run_query_
 does, and prints the residue. Do not infer validity from the type, or from the absence of a
 warning.
 
-Tests: `test_generate_keeps_the_best_effort_when_validation_fails_twice`,
-`test_generate_keeps_the_best_effort_when_the_retry_batch_fails`.
 Sites: `run_query_gen.report_invalid`, the one caller that calls
 `interface.validate.validate_query` for itself.
 
@@ -54,7 +51,6 @@ This binds every `QueryGen` arm, not just `SonnetQueryGen`. It is why the contra
 is the only rule here whose violation is invisible downstream: leaked ground truth shows up as a
 *better* score, not as a failure.
 
-Test: `test_generate_shows_the_model_only_the_query`.
 Sites: the prompt assembly in `QueryGen.generate`, in every arm. Nothing downstream can hold this
 one — a leak reads as a better score.
 
@@ -68,7 +64,6 @@ buy tokens rather than quality. The residue is therefore expected to be non-zero
 `run_query_gen` reports it as `invalid=N/total`. Treat a rising N as a prompt or schema problem,
 not as a reason to raise the retry count.
 
-Test: `test_generate_keeps_the_best_effort_when_validation_fails_twice`.
 Sites: the retry path in `QueryGen.generate`; `run_query_gen`, which prints the residue.
 
 ## Generation bills per row and is not reproducible
