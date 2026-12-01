@@ -65,9 +65,24 @@ line per PR: its scope and the files it touches.
 When starting work on each PR, run `bash .claude/skills/start-ticket/set-status.sh <ticket> "<title>" <i> <total>`;
 it stays after the PR opens, as context for reviewing it. `open-pr`'s cleanup removes the WIP
 label after the last PR. Run it from the main checkout, as a worktree has no `.claude/skills`;
-then create the PR's worktree and write the code there.
+then build the PR as in step 6.
 
-## 6. One PR per session
+## 6. Build in a subagent
+
+Coding has the most turns, so it runs without the design conversation's context. Put the
+step-3 decisions and the PR's scope in `spec.md` (for a trivial change, in the prompt): the
+subagent reads files, not this session. Then spawn one background `general-purpose` subagent
+for the PR, telling it to:
+
+- read the repo's `CLAUDE.md` and the build docs, create the PR's worktree and work there;
+- build with red-green TDD, then run `/simplify`, code review, commit and `open-pr`;
+- never stop on a question: decide it as the `afk` skill does, and if any decision is
+  important, file it in `afk`'s `question` ticket after the PR opens;
+- report the PR link, the question ticket's link, and anything left undone.
+
+Relay its report to the user.
+
+## 7. One PR per session
 
 A session's cost grows with the square of its turns, so each session writes one PR. Once a PR
 that is not the last opens, post a handoff comment on the ticket. `open-pr` removes the worktree
