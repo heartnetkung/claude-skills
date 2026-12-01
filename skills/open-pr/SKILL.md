@@ -40,22 +40,16 @@ and writes one image per size — and document it beside the policy.
 Shoot each screen and each state the ticket added or changed: an open menu or dialog, an empty
 list and an error are screens of their own.
 
-**Read every image as a first-time user before committing it.** Each screen must be
-understandable on its own, at a glance, by someone who has never seen the app. For each
-screen, say in one sentence what that user thinks the page is for and what to do next, using
-only the words on screen. If that sentence is wrong or vague, find the text to blame:
+**Read every image as a first-time user.** Each screen must be understandable on its own at a
+glance. Fix and reshoot text that fails this, such as:
 
-- A heading that names a topic, not what the user does here: "Leave" on a page for asking
-  your boss for time off — "Request leave".
-- A heading that names something else on the page, not its purpose: "Leave balance" on a page
-  for changing a leave request.
-- A table without column headers, so the user has to guess what each value is.
-- A button that hides what it does or who it reaches: "Get help" that contacts IT — "Get IT
-  help".
-- Words the user would not use: internal names, jargon, abbreviations, rare words.
+- a heading naming a topic, not the task: "Leave" for requesting time off;
+- a heading naming something else on the page: "Leave balance" for changing a request;
+- a table without column headers;
+- a vague button: "Get help" that contacts IT — "Get IT help";
+- jargon or internal names.
 
-Fix the text in the code and reshoot. If the right wording is a product call, list it under
-"Decisions" with the options instead of guessing.
+A wording that is a product call goes under "Decisions" with its options.
 
 **Commit the images, link them by SHA, then delete them:**
 
