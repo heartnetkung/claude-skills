@@ -77,7 +77,11 @@ correctness-critical code — permissions, billing, data migrations, concurrency
 (then leave `model` unset so it runs on this session's model), telling it to:
 
 - work in that worktree, given by path, reading its `CLAUDE.md` and build docs first;
-- build with red-green TDD, then run `/simplify`, code review, commit and `open-pr`;
+- build with red-green TDD, then run `/simplify`, code review, commit and `open-pr`; run
+  `/simplify` and code review on Opus, as subprocesses from the worktree root:
+  `claude -p "/simplify" --model opus --allowedTools "Read Grep Glob Edit Write Bash(git *)"`,
+  then rerun the tests covering the files it edited, then
+  `claude -p "/code-review" --model opus --allowedTools "Read Grep Glob Bash(git *)"`;
 - never stop on a question: decide it as the `afk` skill does, and if any decision is
   important, file it in `afk`'s `question` ticket after the PR opens;
 - report the PR link, the question ticket's link, and anything left undone.
