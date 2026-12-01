@@ -40,6 +40,21 @@ and writes one image per size — and document it beside the policy.
 Shoot each screen and each state the ticket added or changed: an open menu or dialog, an empty
 list and an error are screens of their own.
 
+**Read every image as a first-time user before committing it.** Open each one and, for each
+screen, say in one sentence what a user who has never seen the app thinks the page is for and
+what to do next, using only the words on screen. Then go through every label, heading, button
+and message on it and flag text that:
+
+- is a single word where the user needs to know *what* it applies to or *what happens*
+  ("Sync", "Status", "Apply") — the fix names the object or the outcome;
+- uses vocabulary the user would not use: internal or code names, jargon, abbreviations,
+  formal or rare words — the fix uses the user's everyday word for it;
+- leaves the user unsure what happened, what state something is in, or what to click next.
+
+Fix flagged text in the code and reshoot. If the right wording is a product call, list it under
+"Decisions" with the options instead of guessing. Screens that look fine to a developer but
+read as confusing to the user are the main thing this catches.
+
 **Commit the images, link them by SHA, then delete them:**
 
 1. Commit the images alone, in one commit. Note its SHA.
