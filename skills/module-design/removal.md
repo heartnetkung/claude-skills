@@ -10,7 +10,10 @@ where nothing dangerous happens. A module that only *obeys* a rule names it in a
 
 Clause by clause, stop at the first yes:
 
-1. **Does the code already say it?** Grep its `Sites:` and the symbols it names → delete it here.
+0. **Does a design doc already say it?** → cite its heading; keep only the enforcing function,
+   the direction that hurts and the gaps accepted.
+1. **Does the code already say it?** Grep for the clause's pointers, read its `Sites:` line and the
+   symbols it names → delete it here.
 2. **Do the code and the contract cite each other?** The contract keeps the caller's assumption,
    the site keeps the mechanism; each side cuts to a pointer at the other.
 3. **Does another clause in this file say it?** → delete the second copy.
@@ -18,7 +21,8 @@ Clause by clause, stop at the first yes:
    protocol limit is the rule itself, and stays.
 5. **Has the consumer it was written for landed?** → it now repeats that consumer's contract.
 6. **Is it a rejected alternative, or a "don't fix this"?** → a comment at that line.
-7. **Does every citation, and every `Sites:` entry, still resolve?** Fix a rename; a consumer gone
+7. **Does every citation and `Sites:` entry still resolve?** The project's check holds the pointers;
+   fix a rename here; a consumer gone
    is question 5.
 
 **Compress what survives.** Past two paragraphs a clause is arguing, not binding: keep the rule and

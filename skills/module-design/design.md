@@ -9,7 +9,7 @@ kinds below. When it has one, that contract is the calibration; skip the example
 
 **Gate: name the consumer before writing a clause** — the module, file, and function that will
 read it. No named consumer, no clause; anything else is speculative plumbing in prose. The answer
-is not discarded once the gate passes: it is the clause's `Sites:` line below, which is what lets a
+is not discarded once the gate passes: it is the clause's site pointer below, which is what lets a
 later reader check the consumer is still there.
 
 **Closed list — seven kinds, nothing else.** Anything unmatched goes to the code, even when true,
@@ -41,6 +41,10 @@ keep true.
 
 **Goes to the code instead:**
 
+- What the feature does for its users, when a design doc already says it → cite the doc's heading.
+  The clause keeps what the doc cannot say: the one function that enforces it, the direction of
+  error that hurts, the gaps accepted. A clause that restates the doc grows with every ticket the
+  doc spawns, and nothing here catches it.
 - What the code already states — layout, field tables, flag lists, import/layering rules enforced
   by tooling, script walkthroughs. Delete rather than relocate. Recognise it by shape as well as by
   category: an ASCII directory tree, a table of paths, of flags, of mounts, of environment
@@ -56,35 +60,35 @@ keep true.
   the rule that holds now; the moment it argues for the rule it acquires a history to keep current,
   and the figures that argument leans on go stale with nothing to catch them.
 
-**Each clause is named by its enforcing tests, or admits it has none**, and **names its sites** —
-the code that clause binds — on a `Sites:` line. The link to a test points from the test: a comment
-above it, or in the test file's header for the whole file, naming the contract by its path from the
-repo root and the clause by its heading:
+**Each clause is named by its enforcing tests and by its sites, or admits it has none.** Both links
+point from the code to the clause: a comment naming the contract by its path from the repo root and
+the clause by its heading, optionally with a note after a dash.
 
 ```
 # score/contract.md: "An unopenable submission is a mismatch"
 def test_an_unopenable_submission_is_a_mismatch(): ...
+
+# score/contract.md: "An unopenable submission is a mismatch" — producer
+def compare(submission, reference): ...
 ```
 
-A clause no test reaches says `Review-only.` (legitimate), or `Tested by: <command>` when a harness
-outside the test files proves it. Pointing from the test lets the project's check fail on a renamed
-heading or a deleted test, which a list of test names in the contract cannot do.
+In a test file the comment sits above the test, or in the file's header for the whole file. A
+clause no test reaches says `Review-only.` (legitimate), or `Tested by: <command>` when a harness
+outside the test files proves it. Pointing from the code lets the project's check fail on a renamed
+heading, a deleted test or a site gone, which a list of names in the contract cannot do — and the
+warning sits where someone is about to break it.
 
-```
-Sites: `interface/grading.py:compare`, `score/grade.py`.
-```
+A site is wherever someone could break the clause, or would suffer if it broke. **Where the code
+that could break it and the consumer that would suffer are different code, mark both, and say
+which in the note** — an invariant is broken by its producer and depended on by its readers, and
+the two answer different questions later: the producer is what question 1 of `removal.md` greps,
+the consumer what its question 5 checks has not left. Mark the dangerous ones, not every symbol the
+clause mentions. What a comment cannot mark, or would change — a directory, a data file, a
+migration, a prompt, a fixture, a doc — goes on the clause's `Sites:` line. **`Sites: none` is an
+answer**, and a meaningful one: it says the fact has no home in code, which is what a contract is
+for, and it marks the clause as one a later pass must not "move somewhere better".
 
-A site is wherever someone could break the clause, which is not always Python: a Dockerfile, a
-prompt file, a data file all count. **Where the code that could break it and the consumer that
-would suffer are different code, name both, and say which is which** — an invariant is broken by
-its producer and depended on by its readers, and the two answer different questions later. The
-producer is what question 1 of `removal.md` greps; the consumer is what its question 5 checks has
-not left. List the dangerous ones, not every symbol the clause mentions — this is a grep target,
-not a second import graph. **`Sites: none` is an answer**, and a meaningful
-one: it says the fact has no home in code, which is what a contract is for, and it marks the clause
-as one a later pass must not "move somewhere better".
-
-The `Sites:` line divides the clause's prose as well as locating it. **The contract states the caller's
+The sites divide the clause's prose as well as locating it. **The contract states the caller's
 assumption; the docstring at the site states the mechanism.** A clause that restates what its
 site's docstring already says is the most expensive duplication there is — it reads as courtesy
 from both ends, and it drifts from both ends.

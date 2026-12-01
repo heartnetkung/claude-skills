@@ -3,7 +3,8 @@
      it exercises five of the seven kinds because that is what this module earned.
      Frozen except for the `Sites:` lines, added when the skill began requiring them (the clauses
      are the module's, the sites are read back off the prose around them), and the `Tests:` lines,
-     removed when the tests began naming their clauses instead. -->
+     removed when the tests began naming their clauses instead. Its `Sites:` lines
+     stand for the site pointers a project would now put at each named symbol. -->
 
 # mcpip.query_gen — contract
 

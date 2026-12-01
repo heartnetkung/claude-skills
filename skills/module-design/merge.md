@@ -15,11 +15,11 @@ per-section judgment. What remains is capturing what could not be written in adv
    commented — then step 4 is where the value is. Re-read `boundary.md` here too: a cost or
    compatibility constraint that turned out to be real is a contract clause, not a deleted line.
 3. **Is the contract now saying what a docstring already says?** For each clause the contract
-   gained or changed, read its `Sites:` line and then read the docstrings and comments there. Where
+   gained or changed, grep for its pointers and read its `Sites:` line, then read the docstrings and comments there. Where
    both carry the same mechanism, cut the contract back to the caller's assumption and leave the
    mechanism at the site. This is the only step that can catch it: at design time there was no code
    to compare against, so both reviewers were blind to it, and every edit afterwards sees one side
-   at a time. While you are in the clause, check its `Sites:` still resolve — a renamed symbol
+   at a time. While you are in the clause, check its `Sites:` line still resolves — a renamed symbol
    leaves a citation that reads fine and points at nothing.
 4. **Any "don't fix this" still only in your head?** → comment at the call site, with its revisit
    condition. Typically a rejected alternative and the condition that would justify revisiting it.
