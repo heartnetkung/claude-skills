@@ -158,8 +158,9 @@ merge, then branch the next one from `main`.
 
 Once `gh pr create` prints the PR's URL, don't wait for the merge: GitHub holds the branch, and
 deletes it on merge. If this session is inside the worktree, `ExitWorktree` with `keep` first.
-`TaskStop` every background shell and monitor you started: one still running keeps you open
-after your report. Then, from the main checkout:
+`TaskStop` (load it with `ToolSearch`) every background shell and monitor you started, by its
+task id, including those outside the worktree, which `cleanup.sh` misses: one still running keeps
+you open after your report. Then, from the main checkout:
 
 `bash .claude/skills/open-pr/cleanup.sh <branch>`, adding `<ticket>` on the ticket's last PR
 
