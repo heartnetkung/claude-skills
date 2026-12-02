@@ -41,6 +41,22 @@ fi
 echo "origin/$branch has every commit of $branch"
 
 if [ -n "$wt" ]; then
+  # A process left running in the worktree (a dev server, a backgrounded shell) keeps the
+  # agent that started it open after its report.
+  real_wt=$(cd "$wt" && pwd -P)
+  killed=0
+  for p in /proc/[0-9]*; do
+    cwd=$(readlink "$p/cwd" 2>/dev/null) || continue
+    case "$cwd/" in
+      "$real_wt"/*)
+        pid=${p#/proc/}
+        echo "killing $pid (cwd $cwd): $(tr '\0' ' ' <"$p/cmdline" 2>/dev/null | cut -c1-150)"
+        kill "$pid" 2>/dev/null || echo "  $pid already gone"
+        killed=$((killed + 1))
+        ;;
+    esac
+  done
+  [ "$killed" -eq 0 ] && echo "no processes in $wt"
   git worktree remove "$wt"
   echo "removed worktree $wt"
 fi

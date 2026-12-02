@@ -154,13 +154,15 @@ merge, then branch the next one from `main`.
 
 Once `gh pr create` prints the PR's URL, don't wait for the merge: GitHub holds the branch, and
 deletes it on merge. If this session is inside the worktree, `ExitWorktree` with `keep` first.
-Then, from the main checkout:
+`TaskStop` every background shell and monitor you started: one still running keeps you open
+after your report. Then, from the main checkout:
 
 `bash .claude/skills/open-pr/cleanup.sh <branch>`, adding `<ticket>` on the ticket's last PR
 
 With `<ticket>` it also removes the ticket's WIP label, and every run removes WIP from closed issues (a ticket closed by hand has no last PR); the PR's merge closes the ticket through `Closes #<ticket>`. It refuses, and removes nothing, when the
 worktree has uncommitted or untracked files or the branch has commits not on origin; resolve
-what it lists and rerun. Relay its output.
+what it lists and rerun. Before removing the worktree it kills every process running in it,
+such as a dev server. Relay its output.
 
 Review changes come in a new session: `git fetch origin <branch>`, then
 `git worktree add <path> <branch>`.
