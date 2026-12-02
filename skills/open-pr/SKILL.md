@@ -47,7 +47,11 @@ glance. Fix and reshoot text that fails this, such as:
 - a heading naming something else on the page: "Leave balance" for changing a request;
 - a table without column headers;
 - a vague button: "Get help" that contacts IT — "Get IT help";
-- jargon or internal names.
+- jargon or internal names;
+- a name missing its noun, read right only under its heading: "Sick", "Funeral" — "Sick leave",
+  "Funeral support";
+- the wrong preposition for the person's part: "Funeral support from Nida" for money paid to
+  her — "to Nida".
 
 A wording that is a product call goes under "Decisions" with its options.
 
