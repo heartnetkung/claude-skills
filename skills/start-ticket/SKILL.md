@@ -71,7 +71,7 @@ then create the PR's worktree and build the PR there as in step 6.
 
 Coding has the most turns, so it runs without the design conversation's context. Put the
 step-3 decisions and the PR's scope in the worktree's `spec.md` (for a trivial change, in the
-prompt): the subagent reads files, not this session. Then spawn one background `general-purpose` subagent
+prompt's scope blank): the subagent reads files, not this session. Then spawn one background `general-purpose` subagent
 for the PR, with `model: sonnet` unless the PR is a cross-module refactor or touches
 correctness-critical code — permissions, billing, data migrations, concurrency or transactions —
 (then leave `model` unset so it runs on this session's model). Its prompt is `builder-prompt.md`,
