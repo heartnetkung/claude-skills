@@ -2,7 +2,8 @@
 # Remove a pushed PR branch's worktree and local branch, once nothing on them is missing from
 # origin. Run from outside that worktree.
 # With <ticket>, given on the ticket's last PR, also remove the ticket's WIP label.
-# Every run also removes WIP from closed issues: a ticket closed by hand has no last PR.
+# Every run also removes WIP from closed issues: a ticket closed by hand has no last PR, and
+# deletes the main checkout's untracked e2e/screenshots/: screenshots taken there block the deploy.
 # Usage: cleanup.sh <branch> [<ticket>]
 set -euo pipefail
 
@@ -61,6 +62,14 @@ if [ -n "$wt" ]; then
   echo "removed worktree $wt"
 fi
 git branch -D "$branch"
+main_wt=$(git worktree list --porcelain | awk '/^worktree / { print substr($0, 10); exit }')
+shots="$main_wt/e2e/screenshots"
+if [ -d "$shots" ] && [ -z "$(git -C "$main_wt" ls-files e2e/screenshots)" ]; then
+  rm -rf "$shots"
+  echo "removed $shots"
+else
+  echo "no untracked screenshots in $main_wt"
+fi
 if [ -n "$ticket" ]; then
   gh issue edit "$ticket" --remove-label WIP
   echo "removed WIP from #$ticket"
