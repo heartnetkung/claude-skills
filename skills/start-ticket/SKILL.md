@@ -74,17 +74,9 @@ step-3 decisions and the PR's scope in the worktree's `spec.md` (for a trivial c
 prompt): the subagent reads files, not this session. Then spawn one background `general-purpose` subagent
 for the PR, with `model: sonnet` unless the PR is a cross-module refactor or touches
 correctness-critical code — permissions, billing, data migrations, concurrency or transactions —
-(then leave `model` unset so it runs on this session's model), telling it to:
-
-- work in that worktree, given by path, reading its `CLAUDE.md` and build docs first;
-- build with red-green TDD, then run `/simplify`, code review, commit and `open-pr`; run
-  `/simplify` and code review on Opus, as subprocesses from the worktree root:
-  `claude -p "/simplify" --model opus --allowedTools "Read Grep Glob Edit Write Bash(git *)"`,
-  then rerun the tests covering the files it edited, then
-  `claude -p "/code-review" --model opus --allowedTools "Read Grep Glob Bash(git *)"`;
-- never stop on a question: decide it as the `afk` skill does, and if any decision is
-  important, file it in `afk`'s `question` ticket after the PR opens;
-- report the PR link, the question ticket's link, and anything left undone.
+(then leave `model` unset so it runs on this session's model). Its prompt is `builder-prompt.md`,
+next to this file, sent as written: fill its blanks and add nothing, as an added line can contradict a
+step of a skill it runs.
 
 Relay its report to the user.
 
