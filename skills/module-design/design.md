@@ -170,8 +170,8 @@ the contract and the code rather than from the spec.
 
 ## Then two reviewers, in parallel
 
-Both `Agent` calls go out in **one message** so they run concurrently — `general-purpose`,
-`run_in_background: false`. They run for **every** new module. There is no size exemption: the
+Both `Agent` calls go out in **one message** so they run concurrently, `general-purpose`; reconcile
+once both have reported. They run for **every** new module. There is no size exemption: the
 design is a page and the code it produces is thousands of lines, so a pass that finds nothing is
 still cheap, and "this one is too small to bother" is the judgment call that would void the step.
 
